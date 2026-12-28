@@ -3,7 +3,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'main.dart';
 
 /// add_fabs.ps1 ise true karta hai jab web\resume.pdf maujood ho.
-const hasResume = false;
+const hasResume = true;
 
 class Fabs extends StatelessWidget {
   final ScrollController sc;
