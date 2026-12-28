@@ -7,7 +7,6 @@ import 'main.dart';
 
 const _grad = LinearGradient(colors: [Color(0xFF6C63FF), Color(0xFF06B6D4)]);
 
-/// Floating glass app bar. Name yahan nahi, sirf monogram.
 class TopBar extends StatelessWidget {
   final bool wide;
   final void Function(String) onGo;
@@ -103,9 +102,9 @@ class HeroSection extends StatelessWidget {
             borderRadius: const BorderRadius.vertical(top: Radius.circular(200), bottom: Radius.circular(32)),
             boxShadow: [BoxShadow(color: const Color(0xFF6C63FF).withValues(alpha: .4), blurRadius: 60, offset: const Offset(0, 20))],
           ),
-          child: ClipRRect(
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(197), bottom: Radius.circular(29)),
-            child: const AspectRatio(aspectRatio: 4 / 5, child: PhotoSlider()),
+          child: const ClipRRect(
+            borderRadius: BorderRadius.vertical(top: Radius.circular(197), bottom: Radius.circular(29)),
+            child: AspectRatio(aspectRatio: 4 / 5, child: PhotoSlider()),
           ),
         ),
         Positioned(left: -12, bottom: 36, child: _badge('4.7+', 'Years of Flutter')),
@@ -181,7 +180,6 @@ class HeroSection extends StatelessWidget {
   }
 }
 
-/// Dono photos, har 3 second me badalti hain.
 class PhotoSlider extends StatefulWidget {
   const PhotoSlider({super.key});
   @override
@@ -202,7 +200,6 @@ class _PhotoSliderState extends State<PhotoSlider> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    // pehle se load, taaki badalte waqt blank na dikhe
     for (final a in photos) {
       precacheImage(AssetImage(a), context);
     }

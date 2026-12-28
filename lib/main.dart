@@ -1,5 +1,7 @@
 import 'dart:ui';
 import 'extras.dart';
+import 'fabs.dart';
+import 'insights.dart';
 import 'appstore.dart';
 import 'landing.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -238,7 +240,7 @@ class _HomePageState extends State<HomePage> {
         .where((a) => (cat == 'All' || catOf(a) == cat) && a.toLowerCase().contains(q.toLowerCase()))
         .toList();
     final sub = t(wide ? 15 : 14, c: C.muted);
-    return Scaffold(
+    return Scaffold(floatingActionButton: Fabs(sc: sc),
       body: Stack(children: [
         const Positioned.fill(child: Aurora()),
         SafeArea(
@@ -267,6 +269,7 @@ class _HomePageState extends State<HomePage> {
                         Text('100+ apps and platforms. Search by name, filter by domain, tap an icon for details.', style: sub),
                         const SizedBox(height: 16),
                         _wall(shown),
+                        InsightsSection(), // ignore: prefer_const_constructors
                         _sec('exp', 'Experience'),
                         _exp(),
                         _sec('about', 'About & skills'),
