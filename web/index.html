@@ -18,7 +18,6 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
@@ -29,10 +28,30 @@
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>anurag_dev</title>
+  <title>Anurag Pratap Singh | Portfolio</title>
   <link rel="manifest" href="manifest.json">
+  <meta name="description" content="Flutter and mobile app developer. Apps on Google Play and App Store.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Anurag Pratap Singh | Mobile App Developer">
+  <meta property="og:description" content="Flutter, React Native and Kotlin developer. See my apps and projects.">
+  <meta property="og:url" content="https://anurag9807.github.io/">
+  <meta property="og:image" content="https://anurag9807.github.io/preview.jpg">
+  <meta name="twitter:card" content="summary">
 </head>
 <body>
+  <div id="splash" style="position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#F6F7FB;font-family:system-ui,sans-serif;transition:opacity .4s">
+    <div style="width:72px;height:72px;border-radius:50%;border:4px solid #dcd9ff;border-top-color:#6C63FF;animation:spin 1s linear infinite"></div>
+    <div style="margin-top:20px;font-size:20px;font-weight:700;color:#0D1321">Anurag Pratap Singh</div>
+    <div style="margin-top:4px;font-size:13px;color:#5B6478">Loading portfolio...</div>
+    <style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+  </div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var e = document.getElementById('splash');
+      e.style.opacity = 0;
+      setTimeout(function () { e.remove(); }, 400);
+    });
+  </script>
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader
