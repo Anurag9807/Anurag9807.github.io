@@ -1,5 +1,6 @@
 import 'dart:ui';
 import 'extras.dart';
+import 'story.dart';
 import 'fabs.dart';
 import 'insights.dart';
 import 'appstore.dart';
@@ -255,12 +256,7 @@ class _HomePageState extends State<HomePage> {
                     child: Padding(
                       padding: EdgeInsets.symmetric(horizontal: wide ? 40 : 16),
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        HeroSection(onContact: () => go('contact'), onWork: () => go('work')),
-                        _stats(),
-                        _sec(null, 'What I do best'),
-                        _capsGrid(wide),
-                        _sec('work', 'Featured work'),
-                        _work(wide),
+                        Story(go: go, keys: keys),
                         _sec('apps', 'Live on Google Play'),
                         Text('Apps published on the Play Store. Tap any card to open it.', style: sub),
                         const SizedBox(height: 16),
@@ -270,10 +266,8 @@ class _HomePageState extends State<HomePage> {
                         const SizedBox(height: 16),
                         _wall(shown),
                         InsightsSection(), // ignore: prefer_const_constructors
-                        _sec('exp', 'Experience'),
-                        _exp(),
-                        _sec('about', 'About & skills'),
-                        for (final a in about) _bullet(a),
+                        
+                        _sec(null, 'Skills'),
                         const SizedBox(height: 16),
                         for (final e in skillGroups.entries) ...[
                           Text(e.key, style: t(13, w: FontWeight.w700, c: C.muted)),
@@ -281,10 +275,11 @@ class _HomePageState extends State<HomePage> {
                           Wrap(spacing: 8, runSpacing: 8, children: [for (final s in e.value) _chip(s)]),
                           const SizedBox(height: 16),
                         ],
+                        AboutMe(key: keys['about']), // ignore: prefer_const_constructors
                         ContactSection(key: keys['contact']),
                         Padding(
                           padding: EdgeInsets.only(top: 40, bottom: wide ? 40 : 120),
-                          child: Text('© $kName · Built with Flutter', style: t(13, c: C.muted)),
+                          child: Text('© $kName · Thanks for visiting', style: t(13, c: C.muted)),
                         ),
                       ]),
                     ),

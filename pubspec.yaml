@@ -32,7 +32,7 @@ flutter:
 
   assets:
     - assets/images/my1.png
-    - assets/images/Burgundy_iPhone.png
+    - assets/images/showcase/
 
 flutter_launcher_icons:
   android: true
